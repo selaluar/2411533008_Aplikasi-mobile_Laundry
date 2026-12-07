@@ -1,0 +1,171 @@
+# Isih Laundry 3008
+
+Aplikasi Flutter untuk mencatat pesanan laundry di **Laundry Isih Express**. Daftar layanan dan harga diambil dari REST API (file JSON di repositori ini), pesanan pelanggan disimpan di HP dengan SQLite, dan login memakai Firebase Authentication.
+
+Tugas Proyek Akhir Aplikasi Mobile (DIF61144) dan Praktikum Aplikasi Mobile (DIF61145), Informatika Universitas Andalas.
+
+| | |
+|---|---|
+| Nama | Arya Pratama Hendri |
+| NIM | 2411533008 |
+| Nama proyek | `isihlaundry_3008` |
+| applicationId | `dev.appmob.arya.isihlaundry_3008` |
+| Nama di HP | Isih Laundry 3008 |
+
+## Alur aplikasi
+
+Login → tab **Layanan** (grid dari API) → **Detail layanan** (Hero, pilih Reguler/Express, isi data pelanggan) → **Simpan pesanan** (SQLite) → tab **Pesanan** (geser untuk hapus, tekan lama untuk ubah status) → **Detail pesanan** → tab **Profil** (pengaturan dan logout).
+
+## Menyiapkan proyek di laptop
+
+Folder `android/` di repositori ini baru berisi file yang diubah (`build.gradle.kts` dan `AndroidManifest.xml`). Sisa file Android dibuat oleh `flutter create`.
+
+1. Clone repositori, lalu buka foldernya di terminal.
+2. Lengkapi file platform Android. File yang sudah ada tidak ditimpa:
+   ```
+   flutter create --org dev.appmob.arya --project-name isihlaundry_3008 --platforms android .
+   ```
+3. Ambil package:
+   ```
+   flutter pub get
+   ```
+4. Hubungkan Firebase (pakai project Firebase milik sendiri):
+   - Buat project di [Firebase Console](https://console.firebase.google.com), lalu aktifkan **Authentication → Sign-in method → Email/Password**.
+   - Jalankan:
+     ```
+     dart pub global activate flutterfire_cli
+     flutterfire configure --platforms=android
+     ```
+     Perintah ini membuat `lib/firebase_options.dart` dan `android/app/google-services.json`, serta menambah plugin Google Services di Gradle.
+5. Buat ikon aplikasi dari `assets/icon/`:
+   ```
+   dart run flutter_launcher_icons
+   ```
+6. Periksa dan uji:
+   ```
+   flutter analyze
+   flutter test
+   ```
+7. Jalankan: `flutter run`.
+
+## REST API
+
+Data layanan dibaca dari file JSON di repositori ini melalui raw.githubusercontent.com. **Repositori harus public**, karena raw URL dari repositori privat menjawab 404 dan aplikasi akan selalu menampilkan error state.
+
+| | |
+|---|---|
+| Endpoint | `https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/layanan.json` |
+| Metode | GET, tanpa API key |
+| Format | JSON |
+| Kode | `lib/services/layanan_service.dart` |
+
+Contoh respons (dipotong):
+
+```json
+{
+  "toko": { "nama": "Laundry Isih Express", "alamat": "Padang, Sumatera Barat", "jam_buka": "08.00–21.00" },
+  "durasi": [
+    { "id": "reguler", "nama": "Reguler", "jam": 48, "biaya_tambah": 0 },
+    { "id": "express", "nama": "Express", "jam": 24, "biaya_tambah": 5000 }
+  ],
+  "layanan": [
+    {
+      "id": 1, "nama": "Cuci Setrika", "kelompok": "Kiloan", "satuan": "kg", "harga": 7000,
+      "gambar": "https://raw.githubusercontent.com/.../api/img/cuci-setrika.png",
+      "populer": true, "deskripsi": "...", "tips": ["..."]
+    }
+  ]
+}
+```
+
+Error yang ditangani:
+
+| Keadaan | Pesan di aplikasi |
+|---|---|
+| Tidak ada internet (`ClientException`) | Tidak ada koneksi internet. |
+| Lebih dari 10 detik (`TimeoutException`) | Server terlalu lama menjawab. Periksa koneksi internet. |
+| Status selain 2xx | Server menjawab dengan status 404. |
+| JSON rusak atau field salah tipe | Format data dari server tidak dikenali. |
+
+Semua error tampil di error state dengan tombol **Coba lagi**. Gambar yang gagal dimuat diganti `assets/images/placeholder.png` (errorBuilder).
+
+Layanan Firebase yang dipakai: **Firebase Authentication** (email/password): registrasi, login, logout, dan `authStateChanges` di `lib/pages/auth_gate.dart`.
+
+## Penyimpanan lokal
+
+**SQLite** (`lib/services/pesanan_database.dart`), file `isihlaundry.db`, versi 1, tabel `pesanan`:
+
+| Kolom | Tipe | Isi |
+|---|---|---|
+| id | INTEGER PK AUTOINCREMENT | Nomor nota |
+| nama_pelanggan | TEXT | |
+| no_hp | TEXT | Boleh kosong |
+| layanan_id, nama_layanan, gambar, satuan | INTEGER/TEXT | Salinan data layanan dari API |
+| harga, biaya_tambah | INTEGER | Salinan harga saat pesanan dibuat |
+| durasi | TEXT | Reguler / Express |
+| jumlah | REAL | Boleh desimal untuk kg dan m² |
+| catatan | TEXT | |
+| status | TEXT | dicuci / selesai / diambil |
+| dibuat_at, target_at | INTEGER | Milidetik sejak epoch |
+
+Operasi: tambah (`insert`), tampil (`getAll`), ubah status (`updateStatus`), hapus (`delete`).
+
+**shared_preferences** (`lib/providers/settings_provider.dart`):
+
+| Key | Tipe | Isi |
+|---|---|---|
+| `is_dark` | bool | Mode gelap |
+| `is_grid` | bool | Tampilan grid atau list |
+| `durasi_bawaan` | String | Durasi yang dipilih otomatis di detail (`reguler`/`express`) |
+
+## Pemenuhan fitur wajib
+
+| Kode | Fitur | File utama |
+|---|---|---|
+| W1 | Login, daftar akun, daftar layanan, detail layanan, daftar & detail pesanan, profil. Data dikirim lewat constructor (`LayananDetailPage(layanan:)`, `PesananDetailPage(pesanan:)`) | `lib/pages/` |
+| W2 | `GridView.builder`/`ListView.builder`, `Image.network` dengan loadingBuilder & errorBuilder, logo aset lokal, font Poppins | `layanan_page.dart`, `widgets/layanan_image.dart`, `pubspec.yaml` |
+| W3 | `PesananProvider` dipakai di HomePage (badge), LayananDetailPage, PesananPage, PesananDetailPage, ProfilPage; `context.watch` untuk tampilan, `context.read` untuk aksi | `lib/providers/` |
+| W4 | `Layanan.fromJson`, service terpisah, cek statusCode, timeout 10 detik, empat keadaan (loading, data, kosong, error + coba lagi) | `services/layanan_service.dart`, `providers/layanan_provider.dart`, `pages/layanan_page.dart` |
+| W5 | shared_preferences (3 key) dan sqflite (tambah, tampil, ubah, hapus) | `services/pesanan_database.dart`, `providers/settings_provider.dart` |
+| W6 | Hero gambar daftar → detail; animasi implicit (`AnimatedSwitcher` total, `AnimatedContainer` pilihan durasi & langkah status, `TweenAnimationBuilder` logo); gesture pull-to-refresh, swipe-to-delete, long press | `widgets/layanan_hero.dart`, `pages/layanan_detail_page.dart`, `pages/pesanan_page.dart` |
+| W7 | Registrasi, login, logout Firebase; pesan error berbahasa Indonesia; HomePage hanya lewat `authStateChanges` | `services/auth_service.dart`, `pages/auth_gate.dart` |
+| W8 | Unit test (format, model, service, provider, SQLite, SharedPreferences) dan widget test dengan MockClient, FakeAuthService, MemoryPesananStore | `test/` |
+| W9 | Signing dari `key.properties`, izin INTERNET, nama & ikon sendiri | `android/app/build.gradle.kts`, `AndroidManifest.xml` |
+| W10 | Nama proyek `isihlaundry_3008`, applicationId `dev.appmob.arya.isihlaundry_3008`, label `Isih Laundry 3008` | `pubspec.yaml`, `android/` |
+
+Fitur bonus: pencarian dengan debounce (`LayananProvider.cari`) dan grid responsif dengan `LayoutBuilder`.
+
+## APK rilis
+
+1. Buat keystore sendiri, simpan **di luar** folder proyek (jangan di-commit):
+   ```
+   keytool -genkey -v -keystore %USERPROFILE%\isihlaundry-3008.jks -keyalg RSA -keysize 2048 -validity 10000 -alias isihlaundry
+   ```
+2. Buat `android/key.properties` (sudah ada di `.gitignore`):
+   ```
+   storePassword=PASSWORD_KEYSTORE
+   keyPassword=PASSWORD_KEY
+   keyAlias=isihlaundry
+   storeFile=C:\\Users\\NAMA\\isihlaundry-3008.jks
+   ```
+3. Build dan pasang:
+   ```
+   flutter build apk --release
+   adb install build/app/outputs/flutter-apk/app-release.apk
+   ```
+4. Ganti nama file menjadi `AppMob-UAS-2411533008-AryaPratamaHendri.apk` untuk pengumpulan.
+
+## Struktur folder
+
+```
+api/            layanan.json dan gambar layanan (sumber REST API)
+lib/
+  main.dart     MultiProvider, tema
+  models/       Layanan, Durasi, Katalog, Pesanan
+  services/     HTTP, Firebase Auth, SQLite
+  providers/    LayananProvider, PesananProvider, SettingsProvider
+  pages/        satu file per halaman
+  widgets/      widget yang dipakai ulang
+  utils/        format rupiah, angka, tanggal
+test/           unit test dan widget test
+```
