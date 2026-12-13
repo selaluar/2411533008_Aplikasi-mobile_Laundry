@@ -50,7 +50,8 @@ class _LayananPageState extends State<LayananPage> {
             tooltip: isGrid ? 'Tampilan list' : 'Tampilan grid',
             icon: Icon(isGrid ? Icons.view_list : Icons.grid_view),
             // tidak perlu setState: setGrid memanggil notifyListeners
-            onPressed: () => settings.setGrid(!isGrid),
+            onPressed: () =>
+                context.read<SettingsProvider>().setGrid(!isGrid),
           ),
         ],
       ),
@@ -61,7 +62,10 @@ class _LayananPageState extends State<LayananPage> {
             child: TextField(
               controller: _cariController,
               // debounce ada di provider: query dipakai setelah berhenti mengetik
-              onChanged: provider.cari,
+              onChanged: (teks) {
+                setState(() {});
+                context.read<LayananProvider>().cari(teks);
+              },
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: 'Cari layanan, misalnya sepatu',
@@ -77,7 +81,8 @@ class _LayananPageState extends State<LayananPage> {
                         icon: const Icon(Icons.clear),
                         onPressed: () {
                           _cariController.clear();
-                          provider.cari('');
+                          setState(() {});
+                          context.read<LayananProvider>().cari('');
                         },
                       ),
               ),
@@ -105,7 +110,8 @@ class _LayananPageState extends State<LayananPage> {
                 child: ChoiceChip(
                   label: Text(kelompok ?? 'Semua'),
                   selected: provider.kelompok == kelompok,
-                  onSelected: (_) => provider.pilihKelompok(kelompok),
+                  onSelected: (_) =>
+                      context.read<LayananProvider>().pilihKelompok(kelompok),
                 ),
               ),
             ),

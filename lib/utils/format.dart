@@ -1,4 +1,4 @@
-/// Fungsi format tampilan. Ditulis sendiri agar tidak perlu package intl.
+// Fungsi format tampilan. Ditulis sendiri agar tidak perlu package intl.
 
 /// 7000 -> "Rp7.000"
 String rupiah(int nilai) {

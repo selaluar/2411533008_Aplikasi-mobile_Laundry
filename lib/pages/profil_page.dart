@@ -84,14 +84,16 @@ class ProfilPage extends StatelessWidget {
             secondary: const Icon(Icons.dark_mode_outlined),
             title: const Text('Mode gelap'),
             value: settings.isDark,
-            onChanged: settings.setDark,
+            onChanged: (value) =>
+                context.read<SettingsProvider>().setDark(value),
           ),
           SwitchListTile(
             secondary: const Icon(Icons.grid_view),
             title: const Text('Tampilan grid'),
             subtitle: const Text('Layanan ditampilkan dalam beberapa kolom'),
             value: settings.isGrid,
-            onChanged: settings.setGrid,
+            onChanged: (value) =>
+                context.read<SettingsProvider>().setGrid(value),
           ),
           const ListTile(
             leading: Icon(Icons.timer_outlined),
@@ -106,8 +108,9 @@ class ProfilPage extends StatelessWidget {
                   ButtonSegment(value: entry.key, label: Text(entry.value)),
               ],
               selected: {settings.durasiBawaan},
-              onSelectionChanged: (pilihan) =>
-                  settings.setDurasiBawaan(pilihan.first),
+              onSelectionChanged: (pilihan) => context
+                  .read<SettingsProvider>()
+                  .setDurasiBawaan(pilihan.first),
             ),
           ),
           const ListTile(
