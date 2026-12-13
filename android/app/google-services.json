@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "723708854372",
+    "project_id": "isihlaundry-2411533008",
+    "storage_bucket": "isihlaundry-2411533008.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:723708854372:android:90bab11d7e03ab3a20df71",
+        "android_client_info": {
+          "package_name": "dev.appmob.arya.isihlaundry_3008"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmBO7ehmV88FpTjmPwNO61-fTyIsEKT4s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
