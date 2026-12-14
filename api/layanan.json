@@ -39,7 +39,7 @@
       "kelompok": "Kiloan",
       "satuan": "kg",
       "harga": 5000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/cuci-kering.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/cuci-kering.jpg",
       "populer": false,
       "deskripsi": "Pakaian dicuci dan dikeringkan, lalu dilipat tanpa disetrika.",
       "tips": [
@@ -52,7 +52,7 @@
       "kelompok": "Kiloan",
       "satuan": "kg",
       "harga": 5000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/setrika.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/setrika.jpg",
       "populer": false,
       "deskripsi": "Pakaian bersih milikmu cukup disetrika dan dilipat.",
       "tips": [
@@ -65,7 +65,7 @@
       "kelompok": "Perlengkapan Rumah",
       "satuan": "set",
       "harga": 12000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/sprei.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/sprei.jpg",
       "populer": true,
       "deskripsi": "Satu set sprei beserta sarung bantal dan guling.",
       "tips": [
@@ -78,7 +78,7 @@
       "kelompok": "Perlengkapan Rumah",
       "satuan": "pcs",
       "harga": 25000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/bed-cover.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/bed-cover.jpg",
       "populer": false,
       "deskripsi": "Bed cover dicuci dengan mesin kapasitas besar agar bersih merata.",
       "tips": [
@@ -91,7 +91,7 @@
       "kelompok": "Perlengkapan Rumah",
       "satuan": "pcs",
       "harga": 15000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/selimut.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/selimut.jpg",
       "populer": false,
       "deskripsi": "Selimut tebal maupun tipis dicuci dan dikeringkan sampai kering.",
       "tips": []
@@ -102,7 +102,7 @@
       "kelompok": "Perlengkapan Rumah",
       "satuan": "kg",
       "harga": 12000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/gorden.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/gorden.jpg",
       "populer": false,
       "deskripsi": "Gorden dicuci lembut supaya warna dan bentuknya tetap terjaga.",
       "tips": [
@@ -115,7 +115,7 @@
       "kelompok": "Perlengkapan Rumah",
       "satuan": "m²",
       "harga": 15000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/karpet.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/karpet.jpg",
       "populer": false,
       "deskripsi": "Karpet disikat, dicuci, dan dijemur sampai kering.",
       "tips": [
@@ -128,7 +128,7 @@
       "kelompok": "Barang Khusus",
       "satuan": "pasang",
       "harga": 25000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/sepatu.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/sepatu.jpg",
       "populer": true,
       "deskripsi": "Sepatu kanvas, kulit, atau sneakers dibersihkan sampai ke sol.",
       "tips": [
@@ -141,7 +141,7 @@
       "kelompok": "Barang Khusus",
       "satuan": "pcs",
       "harga": 30000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/tas.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/tas.jpg",
       "populer": false,
       "deskripsi": "Tas ransel atau tas kerja dibersihkan bagian luar dan dalam.",
       "tips": [
@@ -154,7 +154,7 @@
       "kelompok": "Barang Khusus",
       "satuan": "pcs",
       "harga": 20000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/boneka.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/boneka.jpg",
       "populer": false,
       "deskripsi": "Boneka dicuci dengan deterjen lembut agar bulunya tetap halus.",
       "tips": []
@@ -165,7 +165,7 @@
       "kelompok": "Barang Khusus",
       "satuan": "pcs",
       "harga": 25000,
-      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/jas.png",
+      "gambar": "https://raw.githubusercontent.com/selaluar/2411533008_Aplikasi-mobile_Laundry/main/api/img/jas.jpg",
       "populer": false,
       "deskripsi": "Jas dan blazer dibersihkan lalu disetrika uap supaya tetap rapi.",
       "tips": [
