@@ -18,35 +18,20 @@ Login → tab **Layanan** (grid dari API) → **Detail layanan** (Hero, pilih Re
 
 ## Menyiapkan proyek di laptop
 
-Folder `android/` di repositori ini baru berisi file yang diubah (`build.gradle.kts` dan `AndroidManifest.xml`). Sisa file Android dibuat oleh `flutter create`.
+File platform Android, ikon aplikasi (`mipmap-*`), dan konfigurasi Firebase (`lib/firebase_options.dart`, `android/app/google-services.json`, project `isihlaundry-2411533008`) sudah terpasang di repositori ini.
 
 1. Clone repositori, lalu buka foldernya di terminal.
-2. Lengkapi file platform Android. File yang sudah ada tidak ditimpa:
-   ```
-   flutter create --org dev.appmob.arya --project-name isihlaundry_3008 --platforms android .
-   ```
-3. Ambil package:
+2. Ambil package:
    ```
    flutter pub get
    ```
-4. Hubungkan Firebase (pakai project Firebase milik sendiri):
-   - Buat project di [Firebase Console](https://console.firebase.google.com), lalu aktifkan **Authentication → Sign-in method → Email/Password**.
-   - Jalankan:
-     ```
-     dart pub global activate flutterfire_cli
-     flutterfire configure --platforms=android
-     ```
-     Perintah ini membuat `lib/firebase_options.dart` dan `android/app/google-services.json`, serta menambah plugin Google Services di Gradle.
-5. Buat ikon aplikasi dari `assets/icon/`:
-   ```
-   dart run flutter_launcher_icons
-   ```
-6. Periksa dan uji:
+3. Pastikan di [Firebase Console](https://console.firebase.google.com) untuk project `isihlaundry-2411533008`, **Authentication → Sign-in method → Email/Password** sudah diaktifkan.
+4. Periksa dan uji:
    ```
    flutter analyze
    flutter test
    ```
-7. Jalankan: `flutter run`.
+5. Jalankan: `flutter run`.
 
 ## REST API
 

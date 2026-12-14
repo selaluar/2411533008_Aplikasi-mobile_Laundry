@@ -39,8 +39,9 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Modul 10: kunci rilis jangan di-commit
+# Modul 10: kunci rilis dan file APK jangan di-commit
 android/key.properties
 *.jks
 key.properties
 *.keystore
+*.apk
