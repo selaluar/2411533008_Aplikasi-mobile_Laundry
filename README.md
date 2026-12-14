@@ -78,7 +78,7 @@ Layanan Firebase yang dipakai: **Firebase Authentication** (email/password): reg
 
 ## Penyimpanan lokal
 
-**SQLite** (`lib/services/pesanan_database.dart`), file `isihlaundry.db`, versi 1, tabel `pesanan`:
+**SQLite** (`lib/services/pesanan_database.dart`), file `isihlaundry.db`, versi 2, tabel `pesanan`:
 
 | Kolom | Tipe | Isi |
 |---|---|---|
@@ -91,9 +91,12 @@ Layanan Firebase yang dipakai: **Firebase Authentication** (email/password): reg
 | jumlah | REAL | Boleh desimal untuk kg dan m² |
 | catatan | TEXT | |
 | status | TEXT | dicuci / selesai / diambil |
+| lunas | INTEGER | 1 = Lunas, 0 = Bayar nanti (ditambah di versi 2) |
 | dibuat_at, target_at | INTEGER | Milidetik sejak epoch |
 
-Operasi: tambah (`insert`), tampil (`getAll`), ubah status (`updateStatus`), hapus (`delete`).
+Operasi: tambah (`insert`), tampil (`getAll`), ubah status (`updateStatus`), ubah pembayaran (`updateLunas`), hapus (`delete`).
+
+Migrasi: `onUpgrade` menambah kolom `lunas` saat aplikasi versi lama (database versi 1) diperbarui, sehingga pesanan lama tidak hilang dan dianggap lunas.
 
 **shared_preferences** (`lib/providers/settings_provider.dart`):
 
@@ -119,6 +122,17 @@ Operasi: tambah (`insert`), tampil (`getAll`), ubah status (`updateStatus`), hap
 | W10 | Nama proyek `isihlaundry_3008`, applicationId `dev.appmob.arya.isihlaundry_3008`, label `Isih Laundry 3008` | `pubspec.yaml`, `android/` |
 
 Fitur bonus: pencarian dengan debounce (`LayananProvider.cari`) dan grid responsif dengan `LayoutBuilder`.
+
+## Fitur tambahan usaha laundry
+
+| Fitur | Keterangan | File utama |
+|---|---|---|
+| Status pembayaran | Pilih Lunas / Bayar nanti saat membuat pesanan, label "Belum lunas" di kartu nota, tombol Tandai lunas di detail | `models/pesanan.dart`, `services/pesanan_database.dart` |
+| Kabari via WhatsApp | Membuka WhatsApp pelanggan lewat link `https://wa.me/62...?text=...` dengan pesan sesuai status cucian (package `url_launcher`) | `utils/whatsapp.dart`, `pages/pesanan_detail_page.dart` |
+| Laporan pendapatan | Uang masuk (hari ini, 7 hari, total), tagihan belum dibayar, nota per status, layanan terlaris | `utils/laporan.dart`, `pages/laporan_page.dart` |
+| Pelanggan | Daftar pelanggan dari pesanan beserta jumlah nota, total belanja, dan riwayat nota | `utils/laporan.dart`, `pages/pelanggan_page.dart` |
+
+Laporan dan Pelanggan dibuka dari tab Profil, bagian "Usaha". Semua data tetap dari SQLite lokal melalui `PesananProvider`.
 
 ## APK rilis
 
