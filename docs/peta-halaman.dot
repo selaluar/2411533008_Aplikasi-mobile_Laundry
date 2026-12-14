@@ -1,0 +1,12 @@
+digraph G { rankdir=LR; bgcolor=white; node [shape=box style="rounded,filled" fillcolor="#EAF2FB" color="#0F2C59" fontname="Helvetica" fontsize=11]; edge [color="#1E4E8C" fontname="Helvetica" fontsize=9];
+Auth [label="AuthGate\n(authStateChanges)" fillcolor="#0F2C59" fontcolor=white];
+Login [label="Login"]; Reg [label="Daftar akun"];
+Home [label="HomePage\n(menu bawah 3 tab)" fillcolor="#8CD4F0"];
+Lay [label="Tab Layanan\n(grid/list API)"]; Det [label="Detail layanan\n+ form pesanan"];
+Pes [label="Tab Pesanan\n(nota SQLite)"]; PDet [label="Detail pesanan"];
+Prof [label="Tab Profil\n& Pengaturan"]; Lap [label="Laporan\npendapatan"]; Pel [label="Pelanggan"]; PelD [label="Riwayat nota\npelanggan"];
+Auth -> Login [label="belum login"]; Login -> Reg; Auth -> Home [label="sudah login"];
+Home -> Lay; Home -> Pes; Home -> Prof;
+Lay -> Det [label="Layanan (constructor)\nHero gambar"]; Pes -> PDet [label="Pesanan (constructor)"];
+Prof -> Lap; Prof -> Pel; Pel -> PelD [label="nama (constructor)"]; PelD -> PDet;
+}
