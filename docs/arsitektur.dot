@@ -1,0 +1,9 @@
+digraph G { rankdir=TB; bgcolor=white; nodesep=0.35; ranksep=0.45; node [shape=box style="rounded,filled" fontname="Helvetica" fontsize=11 color="#0F2C59"]; edge [color="#1E4E8C" fontname="Helvetica" fontsize=9];
+subgraph cluster_w { label="Widget (lib/pages, lib/widgets)"; fontname="Helvetica"; color="#B9C5D2"; node [fillcolor="#EAF2FB"]; W1 [label="LayananPage / Detail"]; W2 [label="PesananPage / Detail"]; W3 [label="Profil / Laporan / Pelanggan"]; W4 [label="Login / Daftar / AuthGate"]; }
+subgraph cluster_p { label="Provider (ChangeNotifier)"; fontname="Helvetica"; color="#B9C5D2"; node [fillcolor="#8CD4F0"]; P1 [label="LayananProvider"]; P2 [label="PesananProvider"]; P3 [label="SettingsProvider"]; }
+subgraph cluster_s { label="Service"; fontname="Helvetica"; color="#B9C5D2"; node [fillcolor="#DCFCE7"]; S1 [label="LayananService\n(http, timeout, statusCode)"]; S2 [label="PesananDatabase\n(sqflite)"]; S3 [label="AuthService\n(FirebaseAuthService)"]; }
+subgraph cluster_x { label="Sumber data"; fontname="Helvetica"; color="#B9C5D2"; node [fillcolor="#FEF3C7"]; X1 [label="REST API JSON\nraw.githubusercontent.com"]; X2 [label="SQLite\nisihlaundry.db"]; X3 [label="shared_preferences"]; X4 [label="Firebase\nAuthentication"]; }
+W1 -> P1 [label="watch / read"]; W1 -> P2; W2 -> P2; W3 -> P2; W3 -> P3; W1 -> P3;
+P1 -> S1; P2 -> S2; P3 -> X3; W4 -> S3 [label="read"];
+S1 -> X1 [label="GET"]; S2 -> X2; S3 -> X4;
+}
