@@ -14,6 +14,8 @@ Tugas Proyek Akhir Aplikasi Mobile (DIF61144) dan Praktikum Aplikasi Mobile (DIF
 
 ## Alur aplikasi
 
+![Peta halaman](docs/peta-halaman.png)
+
 Login → tab **Layanan** (grid dari API) → **Detail layanan** (Hero, pilih Reguler/Express, isi data pelanggan) → **Simpan pesanan** (SQLite) → tab **Pesanan** (geser untuk hapus, tekan lama untuk ubah status) → **Detail pesanan** → tab **Profil** (pengaturan dan logout).
 
 ## Menyiapkan proyek di laptop
@@ -154,6 +156,12 @@ Laporan dan Pelanggan dibuka dari tab Profil, bagian "Usaha". Semua data tetap d
    ```
 4. Ganti nama file menjadi `AppMob-UAS-2411533008-AryaPratamaHendri.apk` untuk pengumpulan.
 
+## Arsitektur
+
+![Arsitektur](docs/arsitektur.png)
+
+Widget membaca data dari provider (`context.watch`) dan memanggil aksi provider (`context.read`). Provider memanggil service, lalu `notifyListeners()` memperbarui tampilan.
+
 ## Struktur folder
 
 ```
@@ -168,4 +176,5 @@ lib/
   widgets/      widget yang dipakai ulang
   utils/        format rupiah, angka, tanggal
 test/           unit test dan widget test
+docs/           diagram peta halaman dan arsitektur (sumber .dot + gambar)
 ```
