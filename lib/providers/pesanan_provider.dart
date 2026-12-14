@@ -53,6 +53,15 @@ class PesananProvider extends ChangeNotifier {
     await _store.updateStatus(id, status); // lalu ditulis ke database
   }
 
+  /// UPDATE: ubah status pembayaran (Lunas / Belum lunas).
+  Future<void> ubahPembayaran(int id, bool lunas) async {
+    final index = _items.indexWhere((p) => p.id == id);
+    if (index < 0) return;
+    _items[index] = _items[index].copyWith(lunas: lunas);
+    notifyListeners();
+    await _store.updateLunas(id, lunas);
+  }
+
   /// DELETE: hapus satu pesanan.
   Future<void> hapus(Pesanan pesanan) async {
     final id = pesanan.id;

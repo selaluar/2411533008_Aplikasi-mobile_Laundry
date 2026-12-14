@@ -10,6 +10,7 @@ abstract interface class PesananStore {
   /// Menyimpan pesanan dan mengembalikan id-nya.
   Future<int> insert(Pesanan pesanan);
   Future<void> updateStatus(int id, StatusPesanan status);
+  Future<void> updateLunas(int id, bool lunas);
   Future<void> delete(int id);
 }
 
@@ -22,7 +23,8 @@ class PesananDatabase implements PesananStore {
   static const table = 'pesanan';
 
   /// Naikkan angka ini setiap kali struktur tabel berubah.
-  static const version = 1;
+  /// Versi 2: tambah kolom lunas (status pembayaran).
+  static const version = 2;
 
   final DatabaseFactory _factory;
   final String? path; // null = file isihlaundry.db di folder database aplikasi
@@ -36,7 +38,11 @@ class PesananDatabase implements PesananStore {
         path ?? p.join(await _factory.getDatabasesPath(), 'isihlaundry.db');
     return _factory.openDatabase(
       dbPath,
-      options: OpenDatabaseOptions(version: version, onCreate: _onCreate),
+      options: OpenDatabaseOptions(
+        version: version,
+        onCreate: _onCreate,
+        onUpgrade: _onUpgrade,
+      ),
     );
   }
 
@@ -57,10 +63,20 @@ class PesananDatabase implements PesananStore {
         jumlah REAL NOT NULL,
         catatan TEXT NOT NULL DEFAULT '',
         status TEXT NOT NULL,
+        lunas INTEGER NOT NULL DEFAULT 1,
         dibuat_at INTEGER NOT NULL,
         target_at INTEGER NOT NULL
       )
     ''');
+  }
+
+  // Dipanggil saat aplikasi lama (versi database lebih kecil) diperbarui.
+  // Data pesanan yang sudah ada tetap aman, hanya kolom baru yang ditambah.
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute(
+          'ALTER TABLE $table ADD COLUMN lunas INTEGER NOT NULL DEFAULT 1');
+    }
   }
 
   // READ: semua pesanan, yang terbaru di atas
@@ -89,6 +105,18 @@ class PesananDatabase implements PesananStore {
     await db.update(
       table,
       {'status': status.name},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  // UPDATE: hanya kolom lunas (status pembayaran)
+  @override
+  Future<void> updateLunas(int id, bool lunas) async {
+    final db = await _database;
+    await db.update(
+      table,
+      {'lunas': lunas ? 1 : 0},
       where: 'id = ?',
       whereArgs: [id],
     );

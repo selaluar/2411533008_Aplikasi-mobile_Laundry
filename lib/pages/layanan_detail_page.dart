@@ -34,6 +34,7 @@ class _LayananDetailPageState extends State<LayananDetailPage> {
   final _catatanController = TextEditingController();
 
   late String _durasiId;
+  bool _lunas = true; // pilihan pembayaran: Lunas atau Bayar nanti
   bool _menyimpan = false;
 
   Layanan get layanan => widget.layanan;
@@ -101,6 +102,7 @@ class _LayananDetailPageState extends State<LayananDetailPage> {
       namaPelanggan: _namaController.text.trim(),
       noHp: _hpController.text.replaceAll(RegExp(r'[\s-]'), ''),
       catatan: _catatanController.text.trim(),
+      lunas: _lunas,
     );
     try {
       await pesananProvider.tambah(pesanan); // tersimpan di SQLite
@@ -273,6 +275,30 @@ class _LayananDetailPageState extends State<LayananDetailPage> {
                         hintText: 'Misalnya: jangan pakai pewangi',
                         prefixIcon: Icon(Icons.notes),
                         border: OutlineInputBorder(),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Text('Pembayaran', style: theme.textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                    // SegmentedButton: pilih salah satu, Lunas atau Bayar nanti
+                    SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<bool>(
+                        segments: const [
+                          ButtonSegment(
+                            value: true,
+                            label: Text('Lunas'),
+                            icon: Icon(Icons.check_circle_outline),
+                          ),
+                          ButtonSegment(
+                            value: false,
+                            label: Text('Bayar nanti'),
+                            icon: Icon(Icons.schedule),
+                          ),
+                        ],
+                        selected: {_lunas},
+                        onSelectionChanged: (pilihan) =>
+                            setState(() => _lunas = pilihan.first),
                       ),
                     ),
                     const SizedBox(height: 24),

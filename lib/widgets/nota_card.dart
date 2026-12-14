@@ -105,7 +105,15 @@ class NotaCard extends StatelessWidget {
                             theme.textTheme.bodySmall?.copyWith(color: redup),
                       ),
                       const SizedBox(height: 8),
-                      StatusChip(status: pesanan.status),
+                      // Wrap: label turun ke baris baru bila layar sempit
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          StatusChip(status: pesanan.status),
+                          PembayaranChip(lunas: pesanan.lunas),
+                        ],
+                      ),
                     ],
                   ),
                 ),

@@ -49,3 +49,29 @@ class StatusChip extends StatelessWidget {
     );
   }
 }
+
+/// Label status pembayaran: amber "Belum lunas" atau abu-abu "Lunas".
+class PembayaranChip extends StatelessWidget {
+  const PembayaranChip({super.key, required this.lunas});
+
+  final bool lunas;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: lunas ? Warna.diambilMuda : Warna.belumLunasMuda,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        lunas ? 'Lunas' : 'Belum lunas',
+        style: TextStyle(
+          color: lunas ? Warna.diambil : Warna.belumLunas,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}

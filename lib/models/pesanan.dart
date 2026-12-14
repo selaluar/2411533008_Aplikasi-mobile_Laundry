@@ -35,6 +35,7 @@ class Pesanan {
     required this.jumlah,
     this.catatan = '',
     this.status = StatusPesanan.dicuci,
+    this.lunas = true,
     required this.dibuatAt,
     required this.targetSelesai,
   });
@@ -47,6 +48,7 @@ class Pesanan {
     required String namaPelanggan,
     String noHp = '',
     String catatan = '',
+    bool lunas = true,
     DateTime? sekarang,
   }) {
     final waktu = sekarang ?? DateTime.now();
@@ -62,6 +64,7 @@ class Pesanan {
       biayaTambah: durasi.biayaTambah,
       jumlah: jumlah,
       catatan: catatan,
+      lunas: lunas,
       dibuatAt: waktu,
       targetSelesai: waktu.add(Duration(hours: durasi.jam)),
     );
@@ -80,6 +83,9 @@ class Pesanan {
   final double jumlah;
   final String catatan;
   final StatusPesanan status;
+
+  /// true = sudah dibayar (Lunas), false = Bayar nanti (Belum lunas).
+  final bool lunas;
   final DateTime dibuatAt;
   final DateTime targetSelesai;
 
@@ -91,7 +97,7 @@ class Pesanan {
     return ((harga + biayaTambah) * jumlah).round();
   }
 
-  Pesanan copyWith({int? id, StatusPesanan? status}) {
+  Pesanan copyWith({int? id, StatusPesanan? status, bool? lunas}) {
     return Pesanan(
       id: id ?? this.id,
       namaPelanggan: namaPelanggan,
@@ -106,6 +112,7 @@ class Pesanan {
       jumlah: jumlah,
       catatan: catatan,
       status: status ?? this.status,
+      lunas: lunas ?? this.lunas,
       dibuatAt: dibuatAt,
       targetSelesai: targetSelesai,
     );
@@ -127,6 +134,7 @@ class Pesanan {
       'jumlah': jumlah,
       'catatan': catatan,
       'status': status.name, // enum disimpan sebagai teks
+      'lunas': lunas ? 1 : 0, // SQLite tidak punya tipe bool: 1/0
       // SQLite tidak punya tipe tanggal: simpan milidetik
       'dibuat_at': dibuatAt.millisecondsSinceEpoch,
       'target_at': targetSelesai.millisecondsSinceEpoch,
@@ -150,6 +158,8 @@ class Pesanan {
       catatan: map['catatan'] as String? ?? '',
       status: StatusPesanan.values.asNameMap()[map['status']] ??
           StatusPesanan.dicuci,
+      // Baris lama (database versi 1) belum punya kolom ini: dianggap lunas
+      lunas: (map['lunas'] as int? ?? 1) == 1,
       dibuatAt: DateTime.fromMillisecondsSinceEpoch(map['dibuat_at'] as int),
       targetSelesai:
           DateTime.fromMillisecondsSinceEpoch(map['target_at'] as int),

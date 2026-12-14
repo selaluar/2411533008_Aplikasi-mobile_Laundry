@@ -75,6 +75,26 @@ void main() {
       expect(hasil.jumlah, 3.5);
       expect(hasil.status, StatusPesanan.selesai);
       expect(hasil.targetSelesai, DateTime(2026, 12, 3, 8));
+      expect(hasil.lunas, isTrue);
+    });
+
+    test('status pembayaran Belum lunas tersimpan sebagai 0', () {
+      final pesanan = Pesanan(
+        namaPelanggan: 'Sari',
+        layananId: 1,
+        namaLayanan: 'Cuci Setrika',
+        gambar: '',
+        satuan: 'kg',
+        harga: 7000,
+        durasi: 'Reguler',
+        biayaTambah: 0,
+        jumlah: 2,
+        lunas: false,
+        dibuatAt: DateTime(2026, 12, 1),
+        targetSelesai: DateTime(2026, 12, 3),
+      );
+      expect(pesanan.toMap()['lunas'], 0);
+      expect(Pesanan.fromMap({...pesanan.toMap(), 'id': 1}).lunas, isFalse);
     });
 
     test('status berikutnya: Dicuci -> Selesai -> Diambil', () {

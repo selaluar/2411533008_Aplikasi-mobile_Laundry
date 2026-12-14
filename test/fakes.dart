@@ -81,6 +81,12 @@ class MemoryPesananStore implements PesananStore {
   }
 
   @override
+  Future<void> updateLunas(int id, bool lunas) async {
+    final i = _rows.indexWhere((p) => p.id == id);
+    if (i >= 0) _rows[i] = _rows[i].copyWith(lunas: lunas);
+  }
+
+  @override
   Future<void> delete(int id) async => _rows.removeWhere((p) => p.id == id);
 }
 

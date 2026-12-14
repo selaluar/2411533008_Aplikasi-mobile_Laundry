@@ -27,6 +27,10 @@ class Warna {
   static const diambil = Color(0xFF4A5A6B);
   static const diambilMuda = Color(0xFFEEF1F4);
 
+  // Pembayaran: Belum lunas (amber), Lunas (abu)
+  static const belumLunas = Color(0xFF92400E);
+  static const belumLunasMuda = Color(0xFFFEF3C7);
+
   // Galat dan hapus
   static const merah = Color(0xFFB91C1C);
 }

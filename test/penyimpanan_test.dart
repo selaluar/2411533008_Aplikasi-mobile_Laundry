@@ -1,5 +1,7 @@
 // Unit test penyimpanan lokal: PesananDatabase dengan SQLite versi komputer
 // (sqflite_common_ffi) dan SettingsProvider dengan SharedPreferences di memori.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isihlaundry_3008/models/pesanan.dart';
@@ -51,6 +53,59 @@ void main() {
 
       await db.delete(id);
       expect(await db.getAll(), isEmpty);
+    });
+
+    test('updateLunas mengubah status pembayaran', () async {
+      final id = await db.insert(contoh('Budi', DateTime(2026, 12, 1)));
+      expect((await db.getAll()).single.lunas, isTrue);
+
+      await db.updateLunas(id, false);
+      expect((await db.getAll()).single.lunas, isFalse);
+    });
+
+    test('upgrade versi 1 ke 2: data lama tetap ada dan dianggap lunas',
+        () async {
+      final folder = Directory.systemTemp.createTempSync('isihlaundry');
+      final path = '${folder.path}/lama.db';
+
+      // Buat database versi 1 (tanpa kolom lunas) berisi satu pesanan
+      final lama = await databaseFactoryFfi.openDatabase(path,
+          options: OpenDatabaseOptions(
+            version: 1,
+            onCreate: (db, version) async {
+              await db.execute('''
+                CREATE TABLE pesanan (
+                  id INTEGER PRIMARY KEY AUTOINCREMENT,
+                  nama_pelanggan TEXT NOT NULL,
+                  no_hp TEXT NOT NULL DEFAULT '',
+                  layanan_id INTEGER NOT NULL,
+                  nama_layanan TEXT NOT NULL,
+                  gambar TEXT NOT NULL DEFAULT '',
+                  satuan TEXT NOT NULL,
+                  harga INTEGER NOT NULL,
+                  durasi TEXT NOT NULL,
+                  biaya_tambah INTEGER NOT NULL,
+                  jumlah REAL NOT NULL,
+                  catatan TEXT NOT NULL DEFAULT '',
+                  status TEXT NOT NULL,
+                  dibuat_at INTEGER NOT NULL,
+                  target_at INTEGER NOT NULL
+                )
+              ''');
+            },
+          ));
+      final baris = contoh('Lama', DateTime(2026, 11, 1)).toMap()
+        ..remove('lunas');
+      await lama.insert('pesanan', baris);
+      await lama.close();
+
+      // Dibuka oleh PesananDatabase versi 2 -> onUpgrade menambah kolom
+      final baru = PesananDatabase(factory: databaseFactoryFfi, path: path);
+      final semua = await baru.getAll();
+      expect(semua.single.namaPelanggan, 'Lama');
+      expect(semua.single.lunas, isTrue);
+      await baru.close();
+      folder.deleteSync(recursive: true);
     });
   });
 
