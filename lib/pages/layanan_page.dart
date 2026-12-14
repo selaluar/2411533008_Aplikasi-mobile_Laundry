@@ -69,10 +69,8 @@ class _LayananPageState extends State<LayananPage> {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 hintText: 'Cari layanan, misalnya sepatu',
+                // Bentuk kotak putih bersudut 14 mengikuti tema (lib/theme.dart)
                 prefixIcon: const Icon(Icons.search),
-                border: const OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(28)),
-                ),
                 isDense: true,
                 suffixIcon: _cariController.text.isEmpty
                     ? null
