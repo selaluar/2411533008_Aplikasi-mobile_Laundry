@@ -3,7 +3,7 @@ import 'package:isihlaundry_3008/models/pesanan.dart';
 import 'package:isihlaundry_3008/theme.dart';
 
 /// Label status cucian bergaya pil lembut (prototipe UI): latar muda,
-/// teks tua. Biru = Dicuci, hijau = Selesai, abu-abu = Diambil.
+/// teks tua. Amber = Dicuci (masih diproses), hijau = Selesai dan Diambil.
 /// Teks selalu ditulis, jadi arti tidak hanya dari warna.
 class StatusChip extends StatelessWidget {
   const StatusChip({super.key, required this.status});
@@ -50,7 +50,7 @@ class StatusChip extends StatelessWidget {
   }
 }
 
-/// Label status pembayaran: amber "Belum lunas" atau abu-abu "Lunas".
+/// Label status pembayaran: amber "Belum lunas" atau hijau "Lunas".
 class PembayaranChip extends StatelessWidget {
   const PembayaranChip({super.key, required this.lunas});
 
@@ -61,13 +61,13 @@ class PembayaranChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: lunas ? Warna.diambilMuda : Warna.belumLunasMuda,
+        color: lunas ? Warna.selesaiMuda : Warna.belumLunasMuda,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
         lunas ? 'Lunas' : 'Belum lunas',
         style: TextStyle(
-          color: lunas ? Warna.diambil : Warna.belumLunas,
+          color: lunas ? Warna.selesai : Warna.belumLunas,
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),

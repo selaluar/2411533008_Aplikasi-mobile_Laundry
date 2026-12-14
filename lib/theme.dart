@@ -19,15 +19,15 @@ class Warna {
   static const latar = Color(0xFFF4F7FB);
   static const garisInput = Color(0xFFB9C5D2);
 
-  // Status: Dicuci (biru), Selesai (hijau), Diambil (abu)
-  static const dicuci = Color(0xFF1E4E8C);
-  static const dicuciMuda = Color(0xFFE3E9FB);
+  // Status: Dicuci (amber, masih diproses), Selesai dan Diambil (hijau)
+  static const dicuci = Color(0xFF92400E);
+  static const dicuciMuda = Color(0xFFFEF3C7);
   static const selesai = Color(0xFF15803D);
   static const selesaiMuda = Color(0xFFDCFCE7);
-  static const diambil = Color(0xFF4A5A6B);
-  static const diambilMuda = Color(0xFFEEF1F4);
+  static const diambil = Color(0xFF15803D);
+  static const diambilMuda = Color(0xFFDCFCE7);
 
-  // Pembayaran: Belum lunas (amber), Lunas (abu)
+  // Pembayaran: Belum lunas (amber), Lunas (hijau, lihat PembayaranChip)
   static const belumLunas = Color(0xFF92400E);
   static const belumLunasMuda = Color(0xFFFEF3C7);
 
