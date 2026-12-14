@@ -1,6 +1,6 @@
 # Laundry 3008
 
-Aplikasi Flutter untuk mencatat pesanan laundry di aplikasi **Laundry**. Daftar layanan dan harga diambil dari REST API (file JSON di repositori ini), pesanan pelanggan disimpan di HP dengan SQLite, dan login memakai Firebase Authentication.
+Aplikasi Flutter untuk mencatat pesanan usaha laundry. Daftar layanan dan harga diambil dari REST API (file JSON di repositori ini), nota pesanan disimpan di HP dengan SQLite, dan login memakai Firebase Authentication. Kasir juga bisa mencatat status pembayaran, mengabari pelanggan lewat WhatsApp, dan melihat laporan pendapatan.
 
 Tugas Proyek Akhir Aplikasi Mobile (DIF61144) dan Praktikum Aplikasi Mobile (DIF61145), Informatika Universitas Andalas.
 
@@ -16,7 +16,9 @@ Tugas Proyek Akhir Aplikasi Mobile (DIF61144) dan Praktikum Aplikasi Mobile (DIF
 
 ![Peta halaman](docs/peta-halaman.png)
 
-Login → tab **Layanan** (grid dari API) → **Detail layanan** (Hero, pilih Reguler/Express, isi data pelanggan) → **Simpan pesanan** (SQLite) → tab **Pesanan** (geser untuk hapus, tekan lama untuk ubah status) → **Detail pesanan** → tab **Profil** (pengaturan dan logout).
+Login → tab **Layanan** (grid dari API) → **Detail layanan** (Hero, pilih Reguler/Express, isi data pelanggan) → **Simpan pesanan** (SQLite) → tab **Pesanan** (geser untuk hapus, tekan lama untuk ubah status) → **Detail pesanan** (Tandai lunas, Kabari via WhatsApp) → tab **Profil** (Laporan pendapatan, Pelanggan, pengaturan, dan logout).
+
+Warna label: hijau untuk Lunas, Selesai, dan Diambil; amber untuk Dicuci dan Belum lunas.
 
 ## Menyiapkan proyek di laptop
 
@@ -112,14 +114,14 @@ Migrasi: `onUpgrade` menambah kolom `lunas` saat aplikasi versi lama (database v
 
 | Kode | Fitur | File utama |
 |---|---|---|
-| W1 | Login, daftar akun, daftar layanan, detail layanan, daftar & detail pesanan, profil. Data dikirim lewat constructor (`LayananDetailPage(layanan:)`, `PesananDetailPage(pesanan:)`) | `lib/pages/` |
+| W1 | Login, daftar akun, daftar layanan, detail layanan, daftar & detail pesanan, profil, laporan, pelanggan. Data dikirim lewat constructor (`LayananDetailPage(layanan:)`, `PesananDetailPage(pesanan:)`, `PelangganDetailPage(nama:)`) | `lib/pages/` |
 | W2 | `GridView.builder`/`ListView.builder`, `Image.network` dengan loadingBuilder & errorBuilder, logo aset lokal, font Poppins | `layanan_page.dart`, `widgets/layanan_image.dart`, `pubspec.yaml` |
-| W3 | `PesananProvider` dipakai di HomePage (badge), LayananDetailPage, PesananPage, PesananDetailPage, ProfilPage; `context.watch` untuk tampilan, `context.read` untuk aksi | `lib/providers/` |
+| W3 | `PesananProvider` dipakai di HomePage (badge), LayananDetailPage, PesananPage, PesananDetailPage, ProfilPage, LaporanPage, PelangganPage; `context.watch` untuk tampilan, `context.read` untuk aksi | `lib/providers/` |
 | W4 | `Layanan.fromJson`, service terpisah, cek statusCode, timeout 10 detik, empat keadaan (loading, data, kosong, error + coba lagi) | `services/layanan_service.dart`, `providers/layanan_provider.dart`, `pages/layanan_page.dart` |
-| W5 | shared_preferences (3 key) dan sqflite (tambah, tampil, ubah, hapus) | `services/pesanan_database.dart`, `providers/settings_provider.dart` |
+| W5 | shared_preferences (3 key) dan sqflite (tambah, tampil, ubah, hapus), database versi 2 dengan `onUpgrade` | `services/pesanan_database.dart`, `providers/settings_provider.dart` |
 | W6 | Hero gambar daftar → detail; animasi implicit (`AnimatedSwitcher` total, `AnimatedContainer` pilihan durasi & langkah status, `TweenAnimationBuilder` logo); gesture pull-to-refresh, swipe-to-delete, long press | `widgets/layanan_hero.dart`, `pages/layanan_detail_page.dart`, `pages/pesanan_page.dart` |
 | W7 | Registrasi, login, logout Firebase; pesan error berbahasa Indonesia; HomePage hanya lewat `authStateChanges` | `services/auth_service.dart`, `pages/auth_gate.dart` |
-| W8 | Unit test (format, model, service, provider, SQLite, SharedPreferences) dan widget test dengan MockClient, FakeAuthService, MemoryPesananStore | `test/` |
+| W8 | 35 test lulus: unit test (format, model, service, provider, SQLite + migrasi, SharedPreferences, WhatsApp, laporan) dan widget test dengan MockClient, FakeAuthService, MemoryPesananStore; `flutter analyze` tanpa issue | `test/` |
 | W9 | Signing dari `key.properties`, izin INTERNET, nama & ikon sendiri | `android/app/build.gradle.kts`, `AndroidManifest.xml` |
 | W10 | Nama proyek `isihlaundry_3008`, applicationId `dev.appmob.arya.isihlaundry_3008`, label `Laundry 3008` | `pubspec.yaml`, `android/` |
 
