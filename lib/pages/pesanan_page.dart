@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:isihlaundry_3008/models/pesanan.dart';
 import 'package:isihlaundry_3008/pages/pesanan_detail_page.dart';
 import 'package:isihlaundry_3008/providers/pesanan_provider.dart';
+import 'package:isihlaundry_3008/theme.dart';
 import 'package:isihlaundry_3008/utils/format.dart';
+import 'package:isihlaundry_3008/widgets/nota_card.dart';
 import 'package:isihlaundry_3008/widgets/state_views.dart';
 import 'package:isihlaundry_3008/widgets/status_chip.dart';
 import 'package:provider/provider.dart';
@@ -94,6 +96,7 @@ class _PesananPageState extends State<PesananPage> {
             )
           : Column(
               children: [
+                _Ringkasan(pesanan: semua),
                 SizedBox(
                   height: 52,
                   child: ListView(
@@ -138,7 +141,12 @@ class _PesananPageState extends State<PesananPage> {
                               key: ValueKey(pesanan.id),
                               direction: DismissDirection.endToStart,
                               background: Container(
-                                color: Theme.of(context).colorScheme.error,
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).colorScheme.error,
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
                                 alignment: Alignment.centerRight,
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 24),
@@ -146,7 +154,7 @@ class _PesananPageState extends State<PesananPage> {
                                     color: Theme.of(context).colorScheme.onError),
                               ),
                               onDismissed: (_) => _hapus(pesanan),
-                              child: _PesananTile(
+                              child: NotaCard(
                                 pesanan: pesanan,
                                 onTap: () => _bukaDetail(pesanan),
                                 onLongPress: () => _pilihStatus(pesanan),
@@ -161,47 +169,89 @@ class _PesananPageState extends State<PesananPage> {
   }
 }
 
-class _PesananTile extends StatelessWidget {
-  const _PesananTile({
-    required this.pesanan,
-    required this.onTap,
-    required this.onLongPress,
-  });
+/// Kartu navy "Ringkasan hari ini" (prototipe UI): nota masuk hari ini,
+/// cucian siap diambil, dan uang masuk hari ini. Dihitung dari data
+/// PesananProvider, jadi ikut berubah saat pesanan ditambah atau dihapus.
+class _Ringkasan extends StatelessWidget {
+  const _Ringkasan({required this.pesanan});
 
-  final Pesanan pesanan;
-  final VoidCallback onTap;
-  final VoidCallback onLongPress;
+  final List<Pesanan> pesanan;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return ListTile(
-      onTap: onTap,
-      onLongPress: onLongPress,
-      leading: CircleAvatar(
-        backgroundColor: StatusChip.warna(pesanan.status),
-        foregroundColor: Colors.white,
-        child: Icon(StatusChip.ikon(pesanan.status)),
+    final sekarang = DateTime.now();
+    final hariIni = pesanan
+        .where((p) =>
+            p.dibuatAt.year == sekarang.year &&
+            p.dibuatAt.month == sekarang.month &&
+            p.dibuatAt.day == sekarang.day)
+        .toList();
+    final siapDiambil =
+        pesanan.where((p) => p.status == StatusPesanan.selesai).length;
+    final uangMasuk = hariIni.fold<int>(0, (total, p) => total + p.total);
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
+      decoration: BoxDecoration(
+        color: Warna.navy,
+        borderRadius: BorderRadius.circular(20),
       ),
-      title: Text(
-        '${pesanan.namaPelanggan} · ${pesanan.namaLayanan}',
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      subtitle: Text(
-        '${angka(pesanan.jumlah)} ${pesanan.satuan} · ${pesanan.durasi}\n'
-        '${tanggal(pesanan.dibuatAt)}',
-      ),
-      isThreeLine: true,
-      trailing: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(rupiah(pesanan.total),
-              style: theme.textTheme.titleSmall
-                  ?.copyWith(fontWeight: FontWeight.w700)),
-          const SizedBox(height: 4),
-          StatusChip(status: pesanan.status),
+          const Text(
+            'Ringkasan hari ini',
+            style: TextStyle(color: Color(0xFFC9D8EE), fontSize: 13),
+          ),
+          const SizedBox(height: 8),
+          IntrinsicHeight(
+            child: Row(
+              children: [
+                _Angka(nilai: '${hariIni.length}', label: 'nota masuk'),
+                const VerticalDivider(color: Color(0xFF3A5A8C), width: 24),
+                _Angka(nilai: '$siapDiambil', label: 'siap diambil'),
+                const VerticalDivider(color: Color(0xFF3A5A8C), width: 24),
+                _Angka(nilai: rupiah(uangMasuk), label: 'uang masuk'),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Angka extends StatelessWidget {
+  const _Angka({required this.nilai, required this.label});
+
+  final String nilai;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // FittedBox: nominal rupiah yang panjang mengecil, tidak terpotong
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              nilai,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          Text(
+            label,
+            style: const TextStyle(color: Color(0xFFC9D8EE), fontSize: 12),
+          ),
         ],
       ),
     );
