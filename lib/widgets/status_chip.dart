@@ -1,17 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:isihlaundry_3008/models/pesanan.dart';
+import 'package:isihlaundry_3008/theme.dart';
 
-/// Label status cucian. Warna tetap: biru = Dicuci, hijau = Selesai,
-/// abu-abu = Diambil. Teks selalu ditulis, jadi arti tidak hanya dari warna.
+/// Label status cucian bergaya pil lembut (prototipe UI): latar muda,
+/// teks tua. Biru = Dicuci, hijau = Selesai, abu-abu = Diambil.
+/// Teks selalu ditulis, jadi arti tidak hanya dari warna.
 class StatusChip extends StatelessWidget {
   const StatusChip({super.key, required this.status});
 
   final StatusPesanan status;
 
+  /// Warna tua: teks label, ikon, dan langkah status di detail.
   static Color warna(StatusPesanan status) => switch (status) {
-        StatusPesanan.dicuci => const Color(0xFF1565C0),
-        StatusPesanan.selesai => const Color(0xFF2E7D32),
-        StatusPesanan.diambil => const Color(0xFF616161),
+        StatusPesanan.dicuci => Warna.dicuci,
+        StatusPesanan.selesai => Warna.selesai,
+        StatusPesanan.diambil => Warna.diambil,
+      };
+
+  /// Warna muda: latar label.
+  static Color warnaMuda(StatusPesanan status) => switch (status) {
+        StatusPesanan.dicuci => Warna.dicuciMuda,
+        StatusPesanan.selesai => Warna.selesaiMuda,
+        StatusPesanan.diambil => Warna.diambilMuda,
       };
 
   static IconData ikon(StatusPesanan status) => switch (status) {
@@ -22,23 +32,19 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = warna(status);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(12),
+        color: warnaMuda(status),
+        borderRadius: BorderRadius.circular(8),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(ikon(status), size: 14, color: Colors.white),
-          const SizedBox(width: 4),
-          Text(
-            status.label,
-            style: const TextStyle(color: Colors.white, fontSize: 12),
-          ),
-        ],
+      child: Text(
+        status.label,
+        style: TextStyle(
+          color: warna(status),
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
