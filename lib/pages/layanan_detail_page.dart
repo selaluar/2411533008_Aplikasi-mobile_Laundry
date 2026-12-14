@@ -283,47 +283,55 @@ class _LayananDetailPageState extends State<LayananDetailPage> {
           ),
         ],
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Total', style: theme.textTheme.bodySmall),
-                    // Animasi implicit: angka total berganti dengan efek geser
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 300),
-                      transitionBuilder: (child, animation) => SlideTransition(
-                        position: Tween(
-                          begin: const Offset(0, 0.5),
-                          end: Offset.zero,
-                        ).animate(animation),
-                        child: FadeTransition(opacity: animation, child: child),
-                      ),
-                      child: Text(
-                        rupiah(total),
-                        // key berbeda setiap total berubah -> animasi jalan
-                        key: ValueKey(total),
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          color: theme.colorScheme.primary,
-                          fontWeight: FontWeight.w700,
+      // Bilah bawah putih bergaris atas: Total di kiri, tombol simpan di kanan
+      bottomNavigationBar: DecoratedBox(
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surface,
+          border: Border(
+            top: BorderSide(color: theme.colorScheme.outlineVariant),
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Total', style: theme.textTheme.bodySmall),
+                      // Animasi implicit: angka total berganti dengan efek geser
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        transitionBuilder: (child, animation) => SlideTransition(
+                          position: Tween(
+                            begin: const Offset(0, 0.5),
+                            end: Offset.zero,
+                          ).animate(animation),
+                          child: FadeTransition(opacity: animation, child: child),
+                        ),
+                        child: Text(
+                          rupiah(total),
+                          // key berbeda setiap total berubah -> animasi jalan
+                          key: ValueKey(total),
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              FilledButton.icon(
-                onPressed: _menyimpan ? null : () => _simpan(durasi),
-                style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                icon: const Icon(Icons.save_outlined),
-                label: const Text('Simpan pesanan'),
-              ),
-            ],
+                FilledButton.icon(
+                  onPressed: _menyimpan ? null : () => _simpan(durasi),
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+                  icon: const Icon(Icons.save_outlined),
+                  label: const Text('Simpan pesanan'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -362,7 +370,7 @@ class _DurasiOption extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             color: dipilih ? scheme.primaryContainer : scheme.surface,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: dipilih ? scheme.primary : scheme.outlineVariant,
               width: dipilih ? 2 : 1,
