@@ -2,7 +2,7 @@ import 'package:isihlaundry_3008/models/pesanan.dart';
 import 'package:isihlaundry_3008/utils/format.dart';
 
 /// Nama toko yang muncul di pesan WhatsApp.
-const namaToko = 'Laundry Isih Express';
+const namaToko = 'Laundry';
 
 /// Nomor HP Indonesia -> format WhatsApp internasional.
 /// "0812-3456-7890" -> "6281234567890". Nomor tidak valid -> null.

@@ -41,7 +41,7 @@ class _LayananPageState extends State<LayananPage> {
             Image.asset('assets/images/logo.png', height: 32),
             const SizedBox(width: 8),
             const Flexible(
-              child: Text('Isih Laundry', overflow: TextOverflow.ellipsis),
+              child: Text('Laundry', overflow: TextOverflow.ellipsis),
             ),
           ],
         ),

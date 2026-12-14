@@ -3,7 +3,7 @@
     <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
-        android:label="Isih Laundry 3008"
+        android:label="Laundry 3008"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -1,6 +1,6 @@
-# Isih Laundry 3008
+# Laundry 3008
 
-Aplikasi Flutter untuk mencatat pesanan laundry di **Laundry Isih Express**. Daftar layanan dan harga diambil dari REST API (file JSON di repositori ini), pesanan pelanggan disimpan di HP dengan SQLite, dan login memakai Firebase Authentication.
+Aplikasi Flutter untuk mencatat pesanan laundry di aplikasi **Laundry**. Daftar layanan dan harga diambil dari REST API (file JSON di repositori ini), pesanan pelanggan disimpan di HP dengan SQLite, dan login memakai Firebase Authentication.
 
 Tugas Proyek Akhir Aplikasi Mobile (DIF61144) dan Praktikum Aplikasi Mobile (DIF61145), Informatika Universitas Andalas.
 
@@ -10,7 +10,7 @@ Tugas Proyek Akhir Aplikasi Mobile (DIF61144) dan Praktikum Aplikasi Mobile (DIF
 | NIM | 2411533008 |
 | Nama proyek | `isihlaundry_3008` |
 | applicationId | `dev.appmob.arya.isihlaundry_3008` |
-| Nama di HP | Isih Laundry 3008 |
+| Nama di HP | Laundry 3008 |
 
 ## Alur aplikasi
 
@@ -119,7 +119,7 @@ Migrasi: `onUpgrade` menambah kolom `lunas` saat aplikasi versi lama (database v
 | W7 | Registrasi, login, logout Firebase; pesan error berbahasa Indonesia; HomePage hanya lewat `authStateChanges` | `services/auth_service.dart`, `pages/auth_gate.dart` |
 | W8 | Unit test (format, model, service, provider, SQLite, SharedPreferences) dan widget test dengan MockClient, FakeAuthService, MemoryPesananStore | `test/` |
 | W9 | Signing dari `key.properties`, izin INTERNET, nama & ikon sendiri | `android/app/build.gradle.kts`, `AndroidManifest.xml` |
-| W10 | Nama proyek `isihlaundry_3008`, applicationId `dev.appmob.arya.isihlaundry_3008`, label `Isih Laundry 3008` | `pubspec.yaml`, `android/` |
+| W10 | Nama proyek `isihlaundry_3008`, applicationId `dev.appmob.arya.isihlaundry_3008`, label `Laundry 3008` | `pubspec.yaml`, `android/` |
 
 Fitur bonus: pencarian dengan debounce (`LayananProvider.cari`) dan grid responsif dengan `LayoutBuilder`.
 

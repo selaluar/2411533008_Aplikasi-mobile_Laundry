@@ -67,7 +67,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'Buat akun Isih Laundry',
+                      'Buat akun Laundry',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.titleLarge,
                     ),

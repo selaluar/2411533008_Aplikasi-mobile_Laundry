@@ -64,7 +64,7 @@ class ProfilPage extends StatelessWidget {
             radius: 40,
             backgroundColor: theme.colorScheme.primaryContainer,
             child: Image.asset('assets/images/logo.png',
-                height: 64, semanticLabel: 'Logo Isih Laundry'),
+                height: 64, semanticLabel: 'Logo Laundry'),
           ),
           const SizedBox(height: 8),
           Text(email,
@@ -146,7 +146,7 @@ class ProfilPage extends StatelessWidget {
           const _Judul('Tentang'),
           const ListTile(
             leading: Icon(Icons.storefront_outlined),
-            title: Text('Laundry Isih Express'),
+            title: Text('Laundry'),
             subtitle: Text('Padang, Sumatera Barat · Buka 08.00–21.00'),
           ),
           const ListTile(

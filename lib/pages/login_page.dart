@@ -86,12 +86,12 @@ class _LoginPageState extends State<LoginPage> {
                       child: Image.asset(
                         'assets/images/logo.png',
                         height: 112,
-                        semanticLabel: 'Logo Isih Laundry',
+                        semanticLabel: 'Logo Laundry',
                       ),
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Isih Laundry',
+                      'Laundry',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.headlineSmall
                           ?.copyWith(fontWeight: FontWeight.w700),

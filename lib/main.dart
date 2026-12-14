@@ -52,7 +52,7 @@ class IsihLaundryApp extends StatelessWidget {
     final themeMode = context.watch<SettingsProvider>().themeMode;
 
     return MaterialApp(
-      title: 'Isih Laundry 3008',
+      title: 'Laundry 3008',
       debugShowCheckedModeBanner: false,
       // Tema navy dari prototipe UI (lib/theme.dart), font Poppins lokal
       theme: buildTheme(Brightness.light),
