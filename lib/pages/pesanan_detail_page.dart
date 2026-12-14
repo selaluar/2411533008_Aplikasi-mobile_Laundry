@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:isihlaundry_3008/models/pesanan.dart';
 import 'package:isihlaundry_3008/providers/pesanan_provider.dart';
 import 'package:isihlaundry_3008/utils/format.dart';
+import 'package:isihlaundry_3008/utils/whatsapp.dart';
 import 'package:isihlaundry_3008/widgets/layanan_image.dart';
 import 'package:isihlaundry_3008/widgets/status_chip.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Rincian satu pesanan. Pesanan dikirim lewat constructor; versi terbaru
 /// (misalnya setelah status diubah) dibaca dari PesananProvider.
@@ -40,6 +42,30 @@ class PesananDetailPage extends StatelessWidget {
     messenger.showSnackBar(
       SnackBar(content: Text('Pesanan ${data.namaPelanggan} dihapus')),
     );
+  }
+
+  /// Membuka WhatsApp pelanggan dengan pesan sesuai status cucian.
+  Future<void> _kabari(BuildContext context, Pesanan data) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final uri = waUri(data.noHp, pesanKabar(data));
+    if (uri == null) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Nomor HP pelanggan tidak valid.')),
+      );
+      return;
+    }
+    var terbuka = false;
+    try {
+      // externalApplication: dibuka di aplikasi WhatsApp, bukan di dalam app
+      terbuka = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      terbuka = false;
+    }
+    if (!terbuka) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('WhatsApp tidak bisa dibuka di HP ini.')),
+      );
+    }
   }
 
   @override
@@ -104,9 +130,38 @@ class PesananDetailPage extends StatelessWidget {
                         '+${rupiah(data.biayaTambah)} / ${data.satuan}'),
                   const Divider(),
                   _Baris('Total', rupiah(data.total), tebal: true),
+                  const SizedBox(height: 4),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text('Pembayaran'),
+                      PembayaranChip(lunas: data.lunas),
+                    ],
+                  ),
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              // Tombol pembayaran: Belum lunas -> Lunas (dan sebaliknya)
+              OutlinedButton.icon(
+                onPressed: () => context
+                    .read<PesananProvider>()
+                    .ubahPembayaran(data.id!, !data.lunas),
+                icon: Icon(data.lunas ? Icons.undo : Icons.payments_outlined),
+                label: Text(data.lunas ? 'Tandai belum lunas' : 'Tandai lunas'),
+              ),
+              if (data.noHp.isNotEmpty)
+                OutlinedButton.icon(
+                  onPressed: () => _kabari(context, data),
+                  icon: const Icon(Icons.chat_outlined),
+                  label: const Text('Kabari via WhatsApp'),
+                ),
+            ],
           ),
           const SizedBox(height: 8),
           Card(
