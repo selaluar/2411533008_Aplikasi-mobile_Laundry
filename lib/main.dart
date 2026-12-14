@@ -8,6 +8,7 @@ import 'package:isihlaundry_3008/providers/settings_provider.dart';
 import 'package:isihlaundry_3008/services/auth_service.dart';
 import 'package:isihlaundry_3008/services/layanan_service.dart';
 import 'package:isihlaundry_3008/services/pesanan_database.dart';
+import 'package:isihlaundry_3008/theme.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
@@ -46,8 +47,6 @@ Future<void> main() async {
 class IsihLaundryApp extends StatelessWidget {
   const IsihLaundryApp({super.key});
 
-  static const warnaUtama = Color(0xFF0E7C86);
-
   @override
   Widget build(BuildContext context) {
     final themeMode = context.watch<SettingsProvider>().themeMode;
@@ -55,15 +54,9 @@ class IsihLaundryApp extends StatelessWidget {
     return MaterialApp(
       title: 'Isih Laundry 3008',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: warnaUtama,
-        fontFamily: 'Poppins', // font kustom, didaftarkan di pubspec.yaml
-      ),
-      darkTheme: ThemeData(
-        colorSchemeSeed: warnaUtama,
-        brightness: Brightness.dark,
-        fontFamily: 'Poppins',
-      ),
+      // Tema navy dari prototipe UI (lib/theme.dart), font Poppins lokal
+      theme: buildTheme(Brightness.light),
+      darkTheme: buildTheme(Brightness.dark),
       themeMode: themeMode,
       home: const AuthGate(), // login dulu, baru HomePage
     );
