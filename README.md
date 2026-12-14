@@ -145,7 +145,8 @@ Fitur bonus: pencarian dengan debounce (`LayananProvider.cari`) dan grid respons
 ```
 api/            layanan.json dan gambar layanan (sumber REST API)
 lib/
-  main.dart     MultiProvider, tema
+  main.dart     MultiProvider
+  theme.dart    palet warna navy dan tema terang/gelap (dari prototipe UI)
   models/       Layanan, Durasi, Katalog, Pesanan
   services/     HTTP, Firebase Auth, SQLite
   providers/    LayananProvider, PesananProvider, SettingsProvider
