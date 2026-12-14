@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:isihlaundry_3008/pages/laporan_page.dart';
+import 'package:isihlaundry_3008/pages/pelanggan_page.dart';
 import 'package:isihlaundry_3008/providers/layanan_provider.dart';
 import 'package:isihlaundry_3008/providers/pesanan_provider.dart';
 import 'package:isihlaundry_3008/providers/settings_provider.dart';
@@ -79,6 +81,28 @@ class ProfilPage extends StatelessWidget {
               ],
             ),
           ),
+          const _Judul('Usaha'),
+          ListTile(
+            leading: const Icon(Icons.bar_chart),
+            title: const Text('Laporan pendapatan'),
+            subtitle: const Text('Uang masuk, belum dibayar, layanan terlaris'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const LaporanPage()),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.people_outline),
+            title: const Text('Pelanggan'),
+            subtitle: const Text('Riwayat nota setiap pelanggan'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const PelangganPage()),
+            ),
+          ),
+          const Divider(),
           const _Judul('Pengaturan'),
           SwitchListTile(
             secondary: const Icon(Icons.dark_mode_outlined),
